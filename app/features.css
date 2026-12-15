@@ -1,0 +1,225 @@
+.intro {
+  align-items: center;
+}
+.intro h1 {
+  font-size: clamp(58px, 6.6vw, 135px);
+}
+.intro img {
+  aspect-ratio: 1.08;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: 1fr 2.3fr;
+  gap: 4vw;
+  padding: 5vw 0;
+  border-bottom: var(--line);
+}
+.timeline h2 {
+  color: var(--hot);
+}
+.moment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  margin-bottom: 44px;
+  align-items: center;
+}
+.moment h3 {
+  margin: 15px 0;
+}
+.moment p {
+  font-size: 15px;
+  color: #c9c4bd;
+}
+.moment a:hover {
+  color: var(--hot);
+}
+.metric,
+.part {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--line);
+  gap: 10px;
+  padding: 16px 0;
+  width: 100%;
+}
+.metric dd {
+  font: 500 17px var(--mono);
+  text-align: right;
+}
+.metric dt {
+  color: #dad7d0;
+}
+.metric .small {
+  color: var(--stone);
+  font-size: 12px;
+}
+.chart {
+  margin: 40px 0;
+}
+.chart a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+.chart i {
+  display: block;
+  background: var(--rust);
+  height: 10px;
+  flex: none;
+  margin-right: auto;
+}
+.places .routeMap {
+  height: 62svh;
+}
+.studio {
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(#43403c, #131313);
+  max-width: 1220px;
+  margin: auto;
+}
+.model,
+.bikePhoto {
+  position: absolute;
+  inset: 0;
+}
+.bikePhoto {
+  transition: transform 0.4s;
+}
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 500 12px var(--mono);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--paper);
+  background: #121212ca;
+  border-radius: 100%;
+  outline: 1px solid #fff6;
+  outline-offset: 4px;
+}
+.hotspot[aria-pressed='true'],
+.hotspot:hover {
+  background: var(--rust);
+  color: black;
+}
+.hotspot:focus-visible {
+  outline: 3px solid white;
+}
+.part[aria-pressed='true'],
+.part:hover {
+  color: var(--hot);
+}
+.chart a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.chart i {
+  grid-column: 1/-1;
+}
+.board {
+  margin-top: 7vw;
+}
+.shot {
+  position: relative;
+  overflow: hidden;
+}
+.shot img,
+.shot video {
+  height: 65svh;
+}
+.frame0 img,
+.frame2 img {
+  animation: ride 3.3s linear both;
+}
+.shot:not(.rolling) img,
+.shot:not(.rolling) .trace {
+  animation-play-state: paused;
+}
+.trace {
+  position: absolute;
+  bottom: 0;
+  width: 48%;
+  height: 4px;
+  background: var(--rust);
+}
+.frame0 .trace,
+.frame2 .trace {
+  animation: draw 3.2s linear both;
+}
+.frame2 .trace {
+  left: 48%;
+  width: 52%;
+  box-shadow: -46vw 0 0 var(--rust);
+}
+@keyframes draw {
+  from {
+    scale: 0 1;
+    transform-origin: left;
+  }
+  to {
+    scale: 1 1;
+    transform-origin: left;
+  }
+}
+@keyframes ride {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.1;
+  }
+}
+@media (max-width: 800px) {
+  .intro img {
+    margin-top: 36px;
+  }
+  .timeline,
+  .moment {
+    display: block;
+  }
+  .timeline {
+    padding-block: 38px;
+  }
+  .moment img {
+    height: 230px;
+    margin: 32px 0 16px;
+  }
+  .studio {
+    width: 100vw;
+    margin-left: calc(-1 * var(--pad));
+  }
+  .hotspot {
+    width: 27px;
+    height: 27px;
+  }
+  .studio .tools {
+    right: 1px;
+    top: 2px;
+  }
+  .studio .tools button {
+    width: 32px;
+    height: 32px;
+  }
+  .part:last-child {
+    margin-bottom: 30px;
+  }
+  .shot img {
+    height: 45svh;
+  }
+}
+.reading article:focus {
+  outline: none;
+}
+.reading article:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--rust);
+  text-underline-offset: 0.13em;
+  text-decoration-thickness: 2px;
+}

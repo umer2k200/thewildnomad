@@ -1,0 +1,110 @@
+.editor {
+  padding-block: 36px 96px;
+}
+.editor section,
+.editor details,
+.ownerForm {
+  margin-block: 18px;
+  padding: 22px;
+  border: var(--line);
+}
+.editor summary {
+  font-weight: 600;
+}
+.editor summary::marker {
+  color: var(--hot);
+}
+.editor label,
+.ownerForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: #d8d3c9;
+  margin: 10px 0;
+}
+.editor input,
+.ownerForm input,
+.editor textarea,
+.editor select {
+  max-width: 100%;
+  padding: 10px;
+  font-size: 15px;
+}
+.editor input[type='file']::file-selector-button {
+  background: #333;
+  padding: 4px 8px;
+  margin-right: 12px;
+}
+.editor input[type='checkbox'] {
+  align-self: flex-start;
+  width: 21px;
+  height: 21px;
+}
+.editor textarea {
+  min-height: 125px;
+}
+.editor .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.row > * {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.editor button,
+.editor .actions a {
+  border: var(--line);
+  padding: 8px 14px;
+  font-size: 14px;
+  min-height: 40px;
+}
+.editor button:hover {
+  border-color: var(--hot);
+}
+.editor button[aria-pressed='true'] {
+  border-color: var(--hot);
+  color: var(--hot);
+}
+.editBar {
+  position: sticky;
+  top: 0;
+  background: var(--ink);
+  z-index: 4;
+  padding: 12px 0;
+  border-block: var(--line);
+}
+.editor .btn {
+  min-height: 40px;
+}
+.editor .photo {
+  max-height: 360px;
+}
+.editor .small {
+  margin-top: 10px;
+}
+.editor select {
+  width: 100%;
+}
+.editor .editPreview {
+  background: #1b1b19;
+  max-width: 850px;
+  margin-inline: auto;
+}
+@media (max-width: 680px) {
+  .editor section,
+  .editor details {
+    padding: 11px;
+  }
+  .editor button {
+    padding: 7px 9px;
+  }
+  .editBar .actions {
+    gap: 6px;
+  }
+  .editBar {
+    top: 0;
+  }
+}

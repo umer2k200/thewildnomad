@@ -1,0 +1,240 @@
+.routeMap {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  isolation: isolate;
+}
+.gl,
+.vector,
+.vector > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gl {
+  font-family: inherit;
+}
+.pin {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11px var(--mono);
+  white-space: nowrap;
+  background: #131412e8;
+  color: #fff;
+  border: 1px solid #f2efea44;
+  padding: 7px;
+  position: relative;
+}
+.pin {
+  translate: 0 -24px;
+}
+.pin span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rust);
+}
+.pin.active,
+.pin:hover {
+  color: #121212;
+  background: var(--hot);
+}
+.pin.active span {
+  background: #121212;
+}
+.pin.dim span {
+  background: #ceedde;
+}
+.pin.planned {
+  border: 1px dashed var(--stone);
+}
+.planned span {
+  background: transparent;
+  border: 1px solid white;
+}
+@media (max-width: 720px) {
+  .pin {
+    font-size: 10px;
+    gap: 4px;
+    padding: 5px;
+  }
+  .pin.planned {
+    translate: -45% -22px;
+  }
+}
+.routeMap .emptyRoute {
+  padding: 40px;
+  font-size: 15px;
+  color: var(--stone);
+}
+.rider {
+  width: 36px;
+  height: 36px;
+  background: #ff803f;
+  color: black;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+  padding-top: 5px;
+  pointer-events: none;
+}
+.credit {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: #eee;
+  background: #191919da;
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.tools {
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  background: #131413f7;
+}
+.tools button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-bottom: var(--line);
+  font: 500 13px var(--mono);
+}
+.tools button:hover {
+  color: var(--hot);
+}
+.tools svg {
+  width: 17px;
+}
+.small,
+figcaption {
+  font-size: 13px;
+  color: #b8b2ab;
+  line-height: 1.55;
+}
+input,
+textarea,
+select {
+  background: #1c1c1b;
+  border: var(--line);
+  border-radius: 2px;
+  padding: 11px;
+  min-width: 0;
+  color: var(--paper);
+  accent-color: var(--rust);
+  font: inherit;
+}
+input[type='range'] {
+  padding: 0;
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.filters select {
+  flex: auto;
+}
+.stops {
+  display: flex;
+  gap: 9px;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.stops button {
+  border: var(--line);
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.stops button[aria-pressed='true'],
+.stops button:hover {
+  border-color: var(--rust);
+  color: var(--hot);
+}
+.head {
+  padding: clamp(48px, 7vw, 128px) 0 46px;
+}
+.head h1 {
+  max-width: 16ch;
+}
+.heroScene {
+  height: clamp(510px, 78svh, 1050px);
+  isolation: isolate;
+  position: relative;
+  padding: var(--pad);
+  display: flex;
+  align-items: end;
+}
+.heroScene > img,
+.heroScene > .contours,
+.heroScene:after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.heroScene:after {
+  content: '';
+  background: linear-gradient(transparent 12%, #07080757 44%, #0c0c0cd9);
+  z-index: -1;
+}
+.heroScene h1 {
+  max-width: 15ch;
+}
+.heroScene .excerpt {
+  color: #f2efea;
+}
+.notice {
+  padding: 12px var(--pad);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #221e1a;
+  color: #e0b69e;
+}
+.archive {
+  margin-bottom: 9vw;
+}
+.archiveItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 5vw;
+  border-top: var(--line);
+  padding: 42px 0;
+}
+.archiveItem img {
+  aspect-ratio: 1.6;
+  max-height: 580px;
+}
+.archiveItem:nth-child(even) > :first-child {
+  order: 2;
+}
+.archiveItem h2 {
+  margin: 20px 0;
+}
+.archiveItem:hover .textlink {
+  color: var(--hot);
+}
+@media (max-width: 800px) {
+  .tools {
+    top: 8px;
+    right: 8px;
+  }
+  .tools button {
+    width: 36px;
+    height: 36px;
+  }
+  .archiveItem {
+    display: block;
+  }
+  .archiveItem img,
+  .archiveItem > .contours {
+    margin-bottom: 24px;
+  }
+}
