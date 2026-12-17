@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
+    "model:build": "node scripts/build-gs150.mjs",
     "test": "tsx --test tests/*.test.ts",
     "test:browser": "playwright test",
     "format": "prettier --write app components lib tests *.ts *.mjs"

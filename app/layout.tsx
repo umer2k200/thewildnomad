@@ -7,7 +7,9 @@ import './reader.css'
 import './article.css'
 import './features.css'
 import Nav, { Brand } from '@/components/Nav'
-import { demo } from '@/lib/data'
+import SocialLinks from '@/components/SocialLinks'
+import { demo, readSite } from '@/lib/data'
+import { hasStories } from '@/lib/films'
 import Link from 'next/link'
 export const dynamic = 'force-dynamic'
 import { description, origin } from '@/lib/seo'
@@ -20,21 +22,23 @@ export const metadata = {
   description,
   robots: demo || !process.env.SITE_URL ? { index: false, follow: false } : undefined,
 }
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = await readSite()
+  const stories = hasStories(site)
   return (
     <html lang="en">
       <body>
-        <Nav />
+        <Nav stories={stories} />
         <main id="main">{children}</main>
         <footer>
           <div>
             <Brand />
             <p>
-              Muhammad Umer Zeeshan
+              Umer Zeeshan
               <br />
               Motorcycle traveller · Pakistan
             </p>
-            {demo && (
+            {demo && site.rides.some((r) => r.slug === 'northern-expedition') && (
               <small>
                 Local demo · Illustrative images, routes, dates and figures.{' '}
                 <Link href="/admin">Editor ↗</Link>
@@ -43,13 +47,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <nav aria-label="Footer">
             <Link href="/journey">My Journey</Link>
-            <Link href="/stats">Stats</Link>
-            <Link href="/bucket-list">Bucket List</Link>
-            <Link href="/stories">Stories</Link>
-            {process.env.NEXT_PUBLIC_SOCIAL_URL?.startsWith('https://') && (
-              <a href={process.env.NEXT_PUBLIC_SOCIAL_URL}>Instagram ↗</a>
-            )}
+            {stories && <Link href="/stories">Stories</Link>}
+            <a href="https://wildnomad.vercel.app" target="_blank" rel="noopener noreferrer">
+              The app ↗
+            </a>
           </nav>
+          <SocialLinks />
         </footer>
       </body>
     </html>

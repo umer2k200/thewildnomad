@@ -38,10 +38,12 @@ export async function get(file: string) {
 export function referenced(site: Site, path: string) {
   return (
     [...site.bikes, ...site.rides, ...site.stories, ...site.entries, ...site.plans].some(
-      (r) => r.cover?.src === path,
+      (r) => r.cover?.src === path || (r.cover?.kind === 'video' && r.cover.poster === path),
     ) ||
-    site.stories.some((s) => s.media.some((m) => m.src === path)) ||
-    site.rides.some((r) => r.chapters.some((c) => c.media.some((m) => m.src === path)))
+    site.stories.some((s) => s.media.some((m) => m.src === path || (m.kind === 'video' && m.poster === path))) ||
+    site.rides.some((r) =>
+      r.chapters.some((c) => c.media.some((m) => m.src === path || (m.kind === 'video' && m.poster === path))),
+    )
   )
 }
 export async function imageDerivative(input: Buffer) {

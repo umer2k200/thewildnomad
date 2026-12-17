@@ -7,14 +7,19 @@ export function Photo({
   priority = false,
   className = '',
   sizes = '100vw',
+  natural = false,
+  onMeasure,
 }: {
   item?: Media
   priority?: boolean
   className?: string
   sizes?: string
+  natural?: boolean
+  onMeasure?: (width: number, height: number) => void
 }) {
   const [failed, setFailed] = useState('')
-  if (!item || failed === item.src)
+  const src = item?.kind === 'video' ? item.poster : item?.src
+  if (!item || !src || failed === src)
     return (
       <div
         className={'contours ' + className}
@@ -22,16 +27,28 @@ export function Photo({
         aria-label={item?.alt || 'Topographic study'}
       />
     )
-  const { src, alt, focus = 50, mobile = focus } = item
+  const { alt, focus = 50, mobile = focus } = item
   return (
     <img
       ref={(node) => {
-        if (node?.complete && !node.naturalWidth) setFailed(src)
+        if (node?.complete && node.naturalWidth) onMeasure?.(node.naturalWidth, node.naturalHeight)
+        else if (node?.complete) setFailed(src)
       }}
-      className={'photo ' + className}
-      width={1672}
-      height={941}
-      style={{ '--focus': focus + '%', '--mobile': mobile + '%' } as CSSProperties}
+      onLoad={(e) => {
+        const img = e.currentTarget
+        if (img.naturalWidth) onMeasure?.(img.naturalWidth, img.naturalHeight)
+      }}
+      className={'photo ' + (natural ? 'natural ' : '') + className}
+      width={natural ? undefined : 1672}
+      height={natural ? undefined : 941}
+      style={
+        {
+          '--focus': focus + '%',
+          '--mobile': mobile + '%',
+          '--anchor': (item.vertical ?? 50) + '%',
+          '--hero': (item.hero ?? item.vertical ?? 50) + '%',
+        } as CSSProperties
+      }
       alt={alt}
       src={src}
       srcSet={

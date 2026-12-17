@@ -19,7 +19,7 @@ export function days(r: Ride) {
 export function statistics(input: Ride[]) {
   const rides = input
     .filter((r) => r.published)
-    .sort((a, b) => (a.start || '9999').localeCompare(b.start || '9999'))
+    .sort((a, b) => (a.start || a.month || '9999').localeCompare(b.start || b.month || '9999'))
   let running = 0
   const chart = rides.flatMap((r) => {
     const d = distance(r)

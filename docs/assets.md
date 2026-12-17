@@ -25,6 +25,20 @@ Nine original AI-generated photographic stand-ins were made with the built-in Im
 
 The mountain logo and abstract contour pattern are project SVGs. The bundled fonts come from Fontsource under the SIL Open Font License. Lucide provides interface icons. Map data is credited on the map and in the README.
 
+## Garage photographs and records
+
+The viewer opens with the shared bike photograph. Use a 16:9 image with the full motorcycle in frame. In the Garage editor, set each record’s X and Y as percentages measured from the upper left of that image. Publish the record, then check its numbered marker and the link at `/garage#your-record-slug`. Add a close-up photo, the reason for the change, costs in PKR, the odometer in metres and the affected ride when available.
+
+The five labels in `lib/garage.ts` describe the visible parts in the `gs150-touring` photograph. They are separate from the service history. Published entries take priority at the same location or slug. Replacing that photo with a new media ID removes the original annotations. Review the positions of any published records after replacing the photo.
+
+“On the road” uses the first published ride that credits this motorcycle, falling back to a published ride linked from a garage entry. The three photographs for North use published chapter media IDs in `garageRide`. Change those IDs to curate other frames. The chapter links follow the current slugs and the ride cover appears if none of the selected photos are available.
+
+## The included Suzuki
+
+`public/models/gs150-touring.glb` is a visual reconstruction based on the touring photographs. Geometry, materials and the placement of parts are approximate. The model contains no photographs or personal metadata. It is enabled for the GS 150 with the `gs150-touring` photograph and the built-in sample GS 150. The actual photo always opens first.
+
+Edit `scripts/build-gs150.mjs` and run `npm.cmd run model:build` to regenerate the binary with the installed Three.js version. The file contains its materials and uses no external textures. Check the points in `lib/garage.ts` after changing the bounds. Part coordinates entered in the editor take priority. An alternative `BIKE_GLB_PATH` overrides the bundled model and uses the editor coordinates for that model.
+
 ## Blender to GLB
 
 1. Use a rights-cleared scan or a model matching the owner's specific 2015 Suzuki GS 150. In Blender use metric units and apply scale and rotation. Place both tyres on the floor. Keep the long axis horizontal on X and the front wheel to the right in the initial view.

@@ -1,0 +1,380 @@
+.paths,
+.paths a,
+.compact,
+.drawer header,
+.drawer button,
+.filters,
+.search,
+.summary,
+.results a {
+  display: flex;
+  align-items: center;
+}
+.paths {
+  gap: 26px;
+  padding-top: 31px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 590;
+}
+.paths .browse {
+  gap: 22px;
+  padding-inline: 22px;
+}
+.paths a {
+  min-height: 44px;
+  gap: 10px;
+}
+.paths a svg,
+.paths a:hover,
+.compact:hover {
+  color: var(--hot);
+}
+.compact {
+  scroll-margin-top: -16px;
+  min-height: 44px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 540;
+  padding-right: 16px;
+  margin-right: 10px;
+  position: relative;
+}
+.compact::after {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 1px;
+  background: var(--rule);
+  right: 0;
+}
+.compact svg {
+  color: var(--hot);
+}
+.drawer {
+  margin: 0 0 0 auto;
+  width: min(595px, 100%);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  color: var(--paper);
+  background: #151514;
+  box-shadow: 0 0 80px 12px #08080670;
+  border-left: 1px solid #ffffff24;
+}
+.drawer::backdrop {
+  background: #090a0a94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open] {
+    animation: enter 0.42s cubic-bezier(0.18, 0.84, 0.22, 1);
+  }
+  .drawer[open]::backdrop {
+    animation: dim 0.3s ease-out;
+  }
+}
+@keyframes enter {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(22px, 4.2vh, 48px) 48px 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.sheet > * {
+  flex-shrink: 0;
+}
+.drawer header {
+  justify-content: space-between;
+  gap: 16px;
+}
+.drawer header p {
+  margin: 0;
+  color: #d7d3c8;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.drawer header span {
+  color: var(--hot);
+}
+.drawer button {
+  min-height: 44px;
+  justify-content: center;
+}
+.drawer header button {
+  width: 44px;
+  margin-right: -9px;
+  flex: none;
+}
+.drawer button:hover,
+.results a:hover strong {
+  color: var(--hot);
+}
+.drawer h2 {
+  font-size: clamp(54px, 9vh, 80px);
+  line-height: 0.98;
+  margin: 10px 0 20px;
+}
+.search {
+  gap: 14px;
+  border-bottom: 1px solid #ffffff40;
+  color: #b5b1ab;
+}
+.search:focus-within,
+.filters label:focus-within {
+  border-color: var(--hot);
+}
+.search input,
+.filters select {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.search input {
+  padding: 14px 0;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  color: var(--paper);
+  font-size: 16px;
+}
+.search input::placeholder {
+  color: #b5b1ab;
+}
+.filters {
+  gap: 25px;
+  margin: 7px 0 16px;
+}
+.filters label {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid #ffffff30;
+}
+.filters select {
+  width: 100%;
+  background: transparent;
+  padding: 13px 25px 13px 0;
+  font-size: 15px;
+  appearance: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 0;
+}
+.filters option {
+  color: var(--paper);
+  background: var(--ink);
+}
+.filters svg {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.summary {
+  gap: 15px;
+  min-height: 51px;
+  font-size: 13px;
+}
+.summary span {
+  color: var(--hot);
+}
+.summary button:last-child {
+  margin-left: auto;
+  gap: 6px;
+  color: #bcb6ab;
+  letter-spacing: 0.08em;
+}
+.summary button:last-child:hover {
+  color: var(--hot);
+}
+.summary svg {
+  width: 14px;
+}
+.sheet .results {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 144px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff40 transparent;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.results > p {
+  margin-top: 20px;
+  color: var(--stone);
+}
+.results a {
+  gap: 19px;
+  border-top: 1px solid #ffffff1c;
+  padding: 15px 4px 15px 0;
+}
+.results a:focus-visible {
+  outline-offset: -3px;
+}
+.results a > :is(img, div) {
+  width: 101px;
+  height: 68px;
+  min-height: 0;
+  flex: none;
+  object-fit: cover;
+}
+.results a span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.results strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 19px;
+  line-height: 1.37;
+  font-weight: 610;
+}
+.results small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #c2bbb0;
+}
+.results svg {
+  margin-left: auto;
+  color: var(--hot);
+  transition: transform 0.22s;
+}
+.results a:hover svg {
+  transform: translate(3px, -3px);
+}
+@media (max-width: 920px) {
+  .paths {
+    gap: 16px;
+    font-size: 14px;
+  }
+  .paths .browse {
+    gap: 12px;
+    padding-inline: 15px;
+  }
+  .compact span {
+    display: none;
+  }
+  .compact {
+    margin-right: 0;
+    padding: 0 12px;
+  }
+  .compact::after {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .paths {
+    gap: clamp(12px, 4.5vw, 18px);
+    font-size: 13px;
+    padding-top: 20px;
+  }
+  .paths .browse {
+    font-size: 13px;
+    gap: 10px;
+    padding: 12px 15px;
+    min-height: 44px;
+  }
+  .compact {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 594px) {
+  .sheet {
+    padding: 26px var(--pad) 0;
+  }
+  .drawer header p {
+    font-size: 10px;
+    gap: 10px;
+  }
+  .drawer header p:before {
+    width: 24px;
+  }
+  .drawer h2 {
+    font-size: 57px;
+    margin: 10px 0 15px;
+  }
+  .results a > :is(img, div) {
+    width: 80px;
+    height: 61px;
+  }
+  .results a {
+    gap: 13px;
+  }
+  .results strong {
+    font-size: 17px;
+  }
+  .results small {
+    font-size: 12px;
+  }
+  .filters select {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .drawer header p {
+    letter-spacing: 0.08em;
+    gap: 7px;
+  }
+  .drawer header p:before {
+    width: 17px;
+  }
+  .paths .browse {
+    padding: 10px 12px;
+  }
+  .paths {
+    font-size: 12px;
+  }
+  .summary {
+    gap: 10px;
+  }
+  .summary :global(.micro) {
+    font-size: 10px;
+  }
+}
+@media (max-height: 650px) {
+  .sheet {
+    padding-top: 9px;
+  }
+  .drawer h2 {
+    font-size: 40px;
+    margin: 4px 0;
+  }
+  .filters {
+    margin: 0;
+  }
+  .filters select,
+  .search input {
+    padding-block: 10px;
+  }
+  .summary {
+    min-height: 44px;
+  }
+}
+@media (max-height: 475px) {
+  .drawer h2 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .sheet .results {
+    overflow: visible;
+    flex: none;
+  }
+}

@@ -10,8 +10,6 @@ const pages = [
   '/stories',
   '/stories/the-bridge',
   '/stories/finding-the-bike',
-  '/stats',
-  '/bucket-list',
 ]
 test('public routes fit viewports', async ({ page }) => {
   test.setTimeout(420000)
@@ -38,13 +36,12 @@ test('public routes fit viewports', async ({ page }) => {
       if (overflow > 1) problems.push(path + ' at ' + width + ' overflows by ' + overflow)
       if (
         [1440, 390].includes(width) &&
-        ['/', '/map', '/expeditions/northern-expedition#khunjerab', '/garage', '/stats'].includes(
+        ['/', '/map', '/expeditions/northern-expedition#khunjerab', '/garage'].includes(
           path,
         )
       ) {
         if (path.includes('khunjerab')) await expect(page.locator('#khunjerab.now')).toBeVisible()
         if (path === '/map' || path.includes('khunjerab')) await page.waitForTimeout(6500)
-        if (path === '/stats') await page.mouse.wheel(0, 330)
         await page.waitForTimeout(300)
         await page.screenshot({
           path: 'docs/screenshots/' + (path.split('/')[1] || 'cover') + '-' + width + '.jpg',

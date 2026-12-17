@@ -58,7 +58,7 @@ test('phone map and keyboard, WebGL fallback', async ({ browser, baseURL }) => {
   await expect(p.locator('.skip')).toBeFocused()
   await p.getByLabel('Open menu').tap()
   await p.getByRole('dialog').getByText('Garage').tap()
-  await p.getByRole('button', { name: 'Front wheel', exact: true }).tap()
+  await p.getByRole('button', { name: '3 · Front wheel', exact: true }).tap()
   await expect(p.locator('.studio [aria-pressed=true]')).toHaveText('3')
   await p.close()
 })
@@ -88,7 +88,7 @@ test('owner login, create, preview, save draft, publish, unpublish', async ({
   expect(await read('/expeditions')).not.toContain(slug)
   await page.getByRole('button', { name: 'Publish', exact: true }).click()
   await expect(page.getByRole('status')).toHaveText('Published')
-  const paths = ['/expeditions', '/map', '/stats', '/journey', '/expeditions/' + slug]
+  const paths = ['/expeditions', '/map', '/journey', '/expeditions/' + slug]
   for (const path of paths) expect(await read(path), path).toContain(title)
   await page.getByText('Unpublish').click()
   await expect(page.getByRole('status')).toHaveText('Draft saved')

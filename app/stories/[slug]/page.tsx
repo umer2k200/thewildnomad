@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
         </section>
         {s.storyboard && s.media.length === 3 && <Storyboard media={s.media} />}
         <section className="wrap closing">
-          <p className="micro">By Muhammad Umer Zeeshan</p>
+          <p className="micro">By Umer Zeeshan</p>
           <Prose text={s.body} />
           {(!s.storyboard || s.media.length !== 3) && <Gallery items={s.media} />}
           <div className="actions mt-12">

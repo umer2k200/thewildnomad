@@ -107,10 +107,14 @@ h4 {
 }
 .photo {
   object-fit: cover;
-  object-position: var(--focus, 50%) center;
+  object-position: var(--focus, 50%) var(--anchor, 50%);
   width: 100%;
   height: 100%;
   display: block;
+}
+.photo.natural {
+  height: auto;
+  object-fit: contain;
 }
 .contours {
   background: #191a18 url('/contour.svg') center/cover;
@@ -229,6 +233,18 @@ body:has(dialog[open]) {
 }
 .menu > div {
   padding: clamp(24px, 4vw, 62px);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.menu .textlink {
+  align-self: flex-start;
+  margin-bottom: 40px;
+}
+.menu .socialLinks {
+  margin-top: auto;
+  border-top: var(--line);
+  padding-top: 26px;
 }
 .menu nav {
   margin: 5vh 0;
@@ -328,6 +344,26 @@ body:has(dialog[open]) {
 .coverPhoto {
   animation: expose 0.55s ease-out;
 }
+@media (min-width: 661px) and (aspect-ratio > 1/1) {
+  .coverPhoto[data-rider='true'] {
+    left: 20%;
+    mask-image: linear-gradient(90deg, transparent, black 32%);
+  }
+  .coverPhoto[data-rider='true'] img {
+    object-position: 7% 80%;
+  }
+  .cover:has([data-rider='true']) {
+    background: #121619;
+  }
+  .cover .coverText h1 {
+    font-size: min(5.85vw, 11vh);
+  }
+}
+@media (min-width: 661px) and (1/1 < aspect-ratio <= 3/2) {
+  .coverPhoto[data-rider='true'] img {
+    object-position: 29% 80%;
+  }
+}
 @keyframes expose {
   from {
     opacity: 0.7;
@@ -403,8 +439,26 @@ body:has(dialog[open]) {
   color: var(--hot);
 }
 .frameLabel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--paper);
+  margin-right: 14px;
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-shadow: 0 1px 6px #000;
+}
+.frameLabel small {
+  display: block;
   color: #d4cfc8;
-  margin-right: 10px;
+  font-size: 10px;
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+}
+.frameLabel svg,
+.frameLabel:hover {
+  color: var(--hot);
 }
 .frameLine {
   width: 90px;
@@ -449,6 +503,30 @@ body:has(dialog[open]) {
 .atlasTitle {
   position: relative;
   z-index: 1;
+}
+.logbook {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 3vw;
+  padding: 6vw 0;
+  border-bottom: var(--line);
+  align-items: end;
+}
+.logbook strong {
+  display: block;
+  margin: 8px 0 0;
+  font-weight: 800;
+  font-size: clamp(34px, 3.1vw, 58px);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  white-space: nowrap;
+}
+.logbook small {
+  margin-left: 0.16em;
+  font-size: 0.38em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #b7b2aa;
 }
 .feature {
   display: grid;
@@ -505,8 +583,63 @@ footer small {
 }
 footer nav {
   display: flex;
-  gap: 14px 28px;
+  gap: 0 28px;
   flex-wrap: wrap;
+}
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.socialLinks .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+  color: var(--stone);
+}
+.socialLinks .eyebrow:before {
+  width: 28px;
+}
+.socialLinks ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(18px, 2vw, 38px);
+}
+.socialLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.socialLinks svg {
+  width: 19px;
+  height: 19px;
+}
+.socialLinks a:is(:hover, :focus-visible) {
+  color: var(--hot);
+}
+@media (min-width: 1120px) {
+  footer .socialLinks ul {
+    grid-template-columns: repeat(4, max-content);
+  }
+}
+@media (max-width: 840px) {
+  footer {
+    padding-block: 40px;
+  }
+  footer .socialLinks {
+    border-top: var(--line);
+    padding-top: 24px;
+    width: 100%;
+  }
+}
+@media (min-width: 580px) and (max-width: 840px) {
+  footer .socialLinks ul {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+  }
 }
 @media (max-width: 900px) {
   .mast > nav {
@@ -533,7 +666,7 @@ footer nav {
     height: 63%;
   }
   .coverPhoto img {
-    object-position: var(--mobile) center;
+    object-position: var(--mobile) var(--anchor, 50%);
   }
   .cover:after {
     background: linear-gradient(
@@ -561,12 +694,18 @@ footer nav {
     text-shadow: 0 1px 7px black;
   }
 }
+@media (max-width: 365px) {
+  .coverFoot .frames > span,
+  .coverFoot .frameLine {
+    display: none;
+  }
+}
 @media (max-width: 660px) {
   :root {
     --bar: 68px;
   }
   .photo {
-    object-position: var(--mobile) center;
+    object-position: var(--mobile) var(--anchor, 50%);
   }
   .mast.overlay {
     height: 74px;
@@ -582,7 +721,7 @@ footer nav {
     height: 60%;
   }
   .coverPhoto img {
-    object-position: var(--mobile) center;
+    object-position: var(--mobile) var(--anchor, 50%);
   }
   .cover:after {
     background: linear-gradient(
@@ -640,8 +779,25 @@ footer nav {
     width: 40px;
   }
   .frameLabel {
-    font-size: 9px;
+    font-size: 11px;
+    gap: 5px;
+    letter-spacing: 0.04em;
     margin: 0;
+  }
+  .frameLabel small {
+    font-size: 9px;
+  }
+  .frames {
+    width: 100%;
+  }
+  .frameLabel {
+    margin-right: auto;
+  }
+  .coverFoot .scrollCue {
+    display: none;
+  }
+  .logbook strong {
+    font-size: clamp(26px, 8.2vw, 40px);
   }
   .scrollCue {
     font-size: 0;
@@ -661,6 +817,18 @@ footer nav {
     margin: 15px 0 0;
     height: 440px;
     mask-image: linear-gradient(transparent, #000 16%);
+  }
+  .logbook {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .logbook .eyebrow {
+    font-size: clamp(9px, 2.6vw, 11px);
+    letter-spacing: 0.08em;
+    gap: 8px;
+  }
+  .logbook .eyebrow:before {
+    width: clamp(15px, 6vw, 32px);
   }
   .feature {
     padding-block: 70px;

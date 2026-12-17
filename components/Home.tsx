@@ -6,15 +6,24 @@ import { Photo } from './Photo'
 import { mapLink, type Media, type Ride } from '@/lib/model'
 import { measure } from '@/lib/track'
 import RouteMap from './RouteMap'
-export function Cover({ images, demo }: { images: Media[]; demo: boolean }) {
+type Frame = { image: Media; place: string; when: string; href: string }
+export function Cover({ images }: { images: Frame[] }) {
   const [index, set] = useState(0)
+  const frame = images[index] ?? images[0]
   function change(d: number) {
     set((i) => (i + d + images.length) % images.length)
   }
   return (
     <section className="cover">
-      <div className="coverPhoto" key={index}>
-        <Photo item={images[index]} priority sizes="(max-width: 600px) 800px, 100vw" />
+      <div
+        className="coverPhoto"
+        key={index}
+        data-rider={
+          frame?.image.id === 'hunza-skardu-2026-09-m5' ||
+          frame?.image.id === 'ganga-choti-2023-08-m0'
+        }
+      >
+        <Photo item={frame?.image} priority sizes="(max-width: 600px) 800px, 100vw" />
       </div>
       <div className="coverText">
         <p className="eyebrow">A motorcycle journal</p>
@@ -29,15 +38,15 @@ export function Cover({ images, demo }: { images: Media[]; demo: boolean }) {
           </span>
         </h1>
         <p className="byline">
-          Motorcycle journeys through Pakistan by <strong>Muhammad Umer Zeeshan.</strong>
+          Motorcycle journeys through Pakistan by <strong>Umer Zeeshan.</strong>
         </p>
         <div className="actions">
           <Link className="btn" href="/map">
             <MapIcon size={19} />
             Explore the map
           </Link>
-          <Link href="/expeditions" className="btn secondary">
-            View expeditions <ArrowRight size={19} />
+          <Link href="/journey" className="btn secondary">
+            My journey <ArrowRight size={19} />
           </Link>
         </div>
       </div>
@@ -46,22 +55,36 @@ export function Cover({ images, demo }: { images: Media[]; demo: boolean }) {
           <ArrowDown size={20} />
           Scroll to explore
         </a>
-        {images.length > 1 && (
+        {frame && (
           <div className="frames micro">
-            <span className="frameLabel">{demo ? 'Demo frames' : 'Photographs'}</span>
-            <span aria-live="polite">0{index + 1}</span>
-            <div className="frameLine">
-              {images.map((m, i) => (
-                <i className={i === index ? 'selected' : ''} key={m.id} />
-              ))}
-            </div>
-            <span>0{images.length}</span>
-            <button className="round" aria-label="Previous photograph" onClick={() => change(-1)}>
-              <ArrowLeft />
-            </button>
-            <button aria-label="Next photograph" className="round" onClick={() => change(1)}>
-              <ArrowRight />
-            </button>
+            <Link className="frameLabel" href={frame.href} aria-live="polite" prefetch={false}>
+              <span>
+                {frame.place}
+                <small>{frame.when}</small>
+              </span>{' '}
+              <MoveUpRight size={17} />
+            </Link>
+            {images.length > 1 && (
+              <>
+                <span aria-live="polite">0{index + 1}</span>
+                <div className="frameLine">
+                  {images.map((m, i) => (
+                    <i className={i === index ? 'selected' : ''} key={m.image.src} />
+                  ))}
+                </div>
+                <span>0{images.length}</span>
+                <button
+                  className="round"
+                  aria-label="Previous photograph"
+                  onClick={() => change(-1)}
+                >
+                  <ArrowLeft />
+                </button>
+                <button aria-label="Next photograph" className="round" onClick={() => change(1)}>
+                  <ArrowRight />
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -122,7 +145,7 @@ export function Atlas({ ride }: { ride: Ride }) {
           rides={rides}
           selected={ride}
           embedded
-          progress={amount != null && amount < 1 ? total * amount : undefined}
+          progress={total && amount != null && amount < 1 ? total * amount : undefined}
           choose={(r, c) => location.assign(mapLink(r, c))}
         />
       </div>

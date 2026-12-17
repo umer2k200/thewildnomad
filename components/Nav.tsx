@@ -3,15 +3,13 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, X } from 'lucide-react'
+import SocialLinks from './SocialLinks'
 
 export const pages = [
-  ['Map', '/map'],
-  ['Expeditions', '/expeditions'],
   ['My Journey', '/journey'],
+  ['Map', '/map'],
   ['Garage', '/garage'],
   ['Stories', '/stories'],
-  ['Stats', '/stats'],
-  ['Bucket List', '/bucket-list'],
 ]
 export function Brand() {
   return (
@@ -24,26 +22,34 @@ export function Brand() {
     </Link>
   )
 }
-export default function Nav() {
+export default function Nav({ stories }: { stories: boolean }) {
   const path = usePathname()
   const menu = useRef<HTMLDialogElement>(null)
-  const links = pages.map(([label, href]) => (
-    <Link
-      key={href}
-      href={href}
-      aria-current={path.startsWith(href) ? 'page' : undefined}
-      onClick={() => menu.current?.close()}
-    >
-      {label}
-    </Link>
-  ))
+  const links = pages
+    .filter(([, href]) => stories || href !== '/stories')
+    .map(([label, href]) => (
+      <Link
+        key={href}
+        href={href}
+        aria-current={
+          path.startsWith(href)
+            ? 'page'
+            : href === '/journey' && path.startsWith('/expeditions/')
+              ? 'location'
+              : undefined
+        }
+        onClick={() => menu.current?.close()}
+      >
+        {label}
+      </Link>
+    ))
   return (
     <header className={'mast ' + (path === '/' ? 'overlay' : '')}>
       <a href="#main" className="skip">
         Skip to content
       </a>
       <Brand />
-      <nav aria-label="Primary">{links.slice(0, 5)}</nav>
+      <nav aria-label="Primary">{links}</nav>
       <button
         className="menuBtn"
         aria-label="Open menu"
@@ -79,6 +85,7 @@ export default function Nav() {
           <Link href="/" className="textlink" onClick={() => menu.current?.close()}>
             Return to cover
           </Link>
+          <SocialLinks />
         </div>
       </dialog>
     </header>

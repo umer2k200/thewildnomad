@@ -1,0 +1,134 @@
+.library {
+  background: #101112;
+  padding-bottom: 4vw;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(440px, calc(100svh - var(--bar) - 205px), 53vw);
+}
+.poster,
+.poster::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.poster {
+  animation: expose 0.55s ease-out;
+}
+.poster::after {
+  content: '';
+  z-index: 0;
+  background:
+    linear-gradient(0deg, #101112 0%, transparent 45%),
+    linear-gradient(90deg, #0c1012e6, #10121480 43%, transparent 78%);
+}
+.info {
+  padding: 5vw var(--pad) 3vw;
+  max-width: 76vw;
+}
+.info h1 {
+  font-size: clamp(62px, 7.1vw, 148px);
+  line-height: 0.93;
+  margin: 24px 0;
+  text-wrap: balance;
+}
+.info :global(.actions) {
+  margin-top: 32px;
+  gap: 28px;
+}
+.desk,
+.bar,
+.controls,
+.strip {
+  display: flex;
+  align-items: center;
+}
+.desk {
+  gap: 4vw;
+  padding: 20px 0 0 var(--pad);
+}
+.controls {
+  white-space: nowrap;
+  gap: 16px;
+}
+.bar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.strip {
+  position: relative;
+  overflow-x: auto;
+  padding: 4px 0 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #645e54 transparent;
+  gap: 16px;
+  align-items: flex-start;
+}
+.strip button {
+  flex: 0 0 clamp(140px, 12vw, 234px);
+  text-align: left;
+  font-size: 13px;
+  font-weight: 550;
+}
+.strip button:last-child {
+  margin-right: var(--pad);
+}
+.strip span {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.86;
+  margin-bottom: 10px;
+  opacity: 0.7;
+  transition: opacity 0.25s;
+}
+.strip button b {
+  font: 500 11px var(--mono);
+  color: var(--stone);
+  margin-right: 6px;
+}
+.strip svg {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  filter: drop-shadow(0 1px 4px black);
+}
+.strip button:is([aria-pressed='true'], :hover) span {
+  opacity: 1;
+}
+.strip [aria-pressed='true'] {
+  color: var(--hot);
+}
+.strip [aria-pressed='true'] span {
+  outline: 2px solid var(--rust);
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .info {
+    max-width: 100%;
+    padding: 32vw var(--pad) 24px;
+  }
+  .info h1 {
+    font-size: clamp(43px, 12vw, 74px);
+  }
+  .info :global(.actions) {
+    gap: 16px;
+  }
+  .info :global(.btn) {
+    padding: 0 14px;
+  }
+  .stage {
+    min-height: 55svh;
+  }
+  .desk {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 16px;
+    padding-top: 6px;
+  }
+  .poster::after {
+    background: linear-gradient(0deg, #101112 0%, #0b1016a6 55%, transparent 98%);
+  }
+}

@@ -1,34 +1,12 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { Map, Share2, X } from 'lucide-react'
+import { Map, X } from 'lucide-react'
 import type { Chapter, Ride } from '@/lib/model'
-import { mapLink, km, dated } from '@/lib/model'
-import { locate, measure } from '@/lib/track'
-import { Prose, Gallery } from './Media'
+import { mapLink, km, dated, feet } from '@/lib/model'
+import { locate, measure, drawn } from '@/lib/track'
+import { Prose } from './Media'
 import RouteMap from './RouteMap'
-function Share({ slug }: { slug: string }) {
-  const [message, set] = useState('')
-  async function copy() {
-    const url = location.origin + location.pathname + '#' + slug
-    try {
-      await navigator.clipboard.writeText(url)
-      set('Link copied')
-    } catch {
-      set(url)
-    }
-  }
-  return (
-    <>
-      <button className="share" onClick={copy}>
-        <Share2 size={15} /> Share this moment
-      </button>
-      <span className="small break-all" role="status">
-        {message}
-      </span>
-    </>
-  )
-}
 export default function Chapters({ ride }: { ride: Ride }) {
   const list = ride.chapters
   const [current, select] = useState(0)
@@ -67,7 +45,10 @@ export default function Chapters({ ride }: { ride: Ride }) {
       clean()
     }
   }, [target])
-  const hasMap = !!ride.track || list.some((c) => c.stop)
+  const hasMap = drawn(ride).length > 0 || list.some((c) => c.stop)
+  const places = list.filter(
+    (c, i) => c.stop && list.findIndex((o) => o.stop?.place.id === c.stop?.place.id) === i,
+  )
   useEffect(() => {
     const nodes = Array.from(ref.current!.querySelectorAll<HTMLElement>('article'))
     const restore = () => {
@@ -141,19 +122,25 @@ export default function Chapters({ ride }: { ride: Ride }) {
         choose={go}
       />
       <nav className="stops">
-        {list.map((c) => (
-          <button key={c.id} onClick={() => go(ride, c)} aria-pressed={c === active}>
+        {places.map((c) => (
+          <button
+            key={c.id}
+            onClick={() => go(ride, c)}
+            aria-pressed={c.stop?.place.id === active?.stop?.place.id}
+          >
             {c.stop?.place.name || c.title}
           </button>
         ))}
       </nav>
-      <Link className="textlink" href={mapLink(ride, active)}>
-        Replay on map ↗
-      </Link>
+      {ride.track && (
+        <Link className="textlink" href={mapLink(ride, active)}>
+          Replay on map ↗
+        </Link>
+      )}
     </>
   )
   return (
-    <div id="story" ref={ref} className={'reading wrap ' + (hasMap ? '' : 'noMap')}>
+    <div id="story" ref={ref} className={'reading wrap ' + (hasMap ? '' : 'noMap') + (ride.plain ? ' plain' : '')}>
       {hasMap && (
         <>
           <button
@@ -185,26 +172,30 @@ export default function Chapters({ ride }: { ride: Ride }) {
       <div>
         {list.map((c, i) => (
           <article tabIndex={-1} key={c.id} id={c.slug} className={current === i ? 'now' : ''}>
-            <p className="eyebrow">
-              {[
-                c.day ? 'Day ' + c.day : 'Chapter ' + String(i + 1).padStart(2, '0'),
-                dated(c.date),
-                c.distance != null ? km(c.distance) : '',
-                c.elevation != null ? c.elevation + ' m' : '',
-              ]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-            <h2>{c.title}</h2>
+            {!ride.plain && (
+              <p className="eyebrow">
+                {[
+                  c.day ? 'Day ' + c.day : 'Chapter ' + String(i + 1).padStart(2, '0'),
+                  dated(c.date),
+                  c.distance != null ? km(c.distance) : '',
+                  c.elevation != null ? feet(c.elevation) : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </p>
+            )}
+            {!ride.plain && <h2>{c.title}</h2>}
             <Prose text={c.body} />
-            <Gallery items={c.media} />
             {c.note && <blockquote>{c.note}</blockquote>}
             {c.credit && <p className="small">{c.credit}</p>}
-            <div className="chapterNav">
-              {i > 0 && <button onClick={() => go(ride, list[i - 1])}>← Previous</button>}
-              <Share slug={c.slug} />
-              {i < list.length - 1 && <button onClick={() => go(ride, list[i + 1])}>Next →</button>}
-            </div>
+            {!ride.plain && (
+              <div className="chapterNav">
+                {i > 0 && <button onClick={() => go(ride, list[i - 1])}>← Previous</button>}
+                {i < list.length - 1 && (
+                  <button onClick={() => go(ride, list[i + 1])}>Next →</button>
+                )}
+              </div>
+            )}
           </article>
         ))}
       </div>

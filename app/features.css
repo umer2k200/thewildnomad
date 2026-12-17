@@ -34,8 +34,7 @@
 .moment a:hover {
   color: var(--hot);
 }
-.metric,
-.part {
+.metric {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -75,46 +74,6 @@
 }
 .places .routeMap {
   height: 62svh;
-}
-.studio {
-  aspect-ratio: 16/9;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(#43403c, #131313);
-  max-width: 1220px;
-  margin: auto;
-}
-.model,
-.bikePhoto {
-  position: absolute;
-  inset: 0;
-}
-.bikePhoto {
-  transition: transform 0.4s;
-}
-.hotspot {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font: 500 12px var(--mono);
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--paper);
-  background: #121212ca;
-  border-radius: 100%;
-  outline: 1px solid #fff6;
-  outline-offset: 4px;
-}
-.hotspot[aria-pressed='true'],
-.hotspot:hover {
-  background: var(--rust);
-  color: black;
-}
-.hotspot:focus-visible {
-  outline: 3px solid white;
-}
-.part[aria-pressed='true'],
-.part:hover {
-  color: var(--hot);
 }
 .chart a {
   display: grid;
@@ -190,25 +149,6 @@
   .moment img {
     height: 230px;
     margin: 32px 0 16px;
-  }
-  .studio {
-    width: 100vw;
-    margin-left: calc(-1 * var(--pad));
-  }
-  .hotspot {
-    width: 27px;
-    height: 27px;
-  }
-  .studio .tools {
-    right: 1px;
-    top: 2px;
-  }
-  .studio .tools button {
-    width: 32px;
-    height: 32px;
-  }
-  .part:last-child {
-    margin-bottom: 30px;
   }
   .shot img {
     height: 45svh;

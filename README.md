@@ -1,6 +1,6 @@
 # The Wild Nomad
 
-Muhammad Umer Zeeshan’s motorcycle journal through Pakistan. Open a stop from the map, read the corresponding chapter, then copy a link back to that moment.
+Umer Zeeshan’s motorcycle journal through Pakistan. Open a stop from the map, read the corresponding chapter, then copy a link back to that moment.
 
 [Desktop cover](docs/screenshots/cover-1440.jpg) · [Mobile cover](docs/screenshots/cover-390.jpg) · [Publishing guide](docs/publishing.md) · [Asset checklist](docs/assets.md) · [Verification](docs/checks.md)
 
@@ -39,6 +39,28 @@ npm.cmd run start -- --hostname 127.0.0.1 --port 3220
 
 The optimized preview is read-only. The diagnostic script `node tests/performance.mjs` expects that process on port 3220. Close the window or clear the environment override before starting a live build.
 
+## My Journey and the ride index
+
+Start at [My Journey](http://127.0.0.1:3210/journey) for the album and timeline. [Browse rides](http://127.0.0.1:3210/journey?view=rides) opens the searchable index. The old `/expeditions` listing redirects there and keeps its year and region filters. Individual `/expeditions/[slug]#chapter` links still work. The index searches published destinations, origins, regions, ride names and chapter stops. Its search, sort order and filters can be shared in the URL.
+
+The timeline adds up published rides as you scroll. Distances marked “est.” include road estimates. Missing distances and garage odometer readings never count toward kilometres. Dated returns link to the previous visit to the same destination and region. Publishing a garage entry adds it to the timeline. Rides with a dedicated chapter timeline or a trip film receive a full-width photograph when one is available.
+
+The opening album uses the Attabad photograph for the northern trip while it remains published. A milestone list at the end links to dated rides, including the first overnight trip and the longest trip by days. These milestones describe the published journal. The homepage uses the same distance calculation and counts days per trip.
+
+## Films and the motorcycle
+
+Open [Stories](http://127.0.0.1:3210/stories) to browse films from published rides. Chapter clips and cover films appear once per source. A film without its own poster uses a still from the chapter or ride when available. A click starts the video. Published essays appear beneath the film strip. The menu hides Stories when there are no films or essays.
+
+Open [Garage](http://127.0.0.1:3210/garage) and choose **View in 3D** to load the Suzuki. Drag to rotate, scroll or pinch to zoom, and select a part to move closer. The rotate, zoom and reset buttons also work with the keyboard. The 3D study uses approximate proportions from photographs. The source and a ready-to-use GLB are included. Run `npm.cmd run model:build` only when rebuilding the mesh. See [asset setup](docs/assets.md) for replacement instructions.
+
+## Hunza and Skardu timeline
+
+With the private journal loaded, open `/expeditions/hunza-skardu-2026-09`. Only this ride uses the dedicated expedition chapter timeline. Chapter URLs such as `#passu` link to individual stops. The local journal and personal media stay outside Git.
+
+The media importer reads the innermost place folder under `.local/inbox/trips/<trip folder>/photos/`. Keep the opening film at `photos/cover.mp4`. The folder aliases in `lib/trip-timeline.ts` match places to existing chapters, including the Chunda Valley clip under Skardu.
+
+To reconcile an earlier import with the nested Hunza and Skardu place folders, run `npx tsx scripts/organize-hunza.ts`. It checks the matches and generates preview files with FFmpeg. Add `--apply` to back up and update the local journal. This helper expects existing derivatives in `.local/derived` and leaves the originals alone. The current journal is already organized.
+
 ## Live configuration
 
 No hosting resources are provisioned. Use a Node server with private temporary storage. Copy .env.example to .env.local and use a separate database and bucket for each environment.
@@ -47,7 +69,7 @@ No hosting resources are provisioned. Use a Node server with private temporary s
 2. Create a single confirmed owner in Supabase Auth and disable public signup. Run [the migration](supabase/migrations/001_journal.sql) on a fresh database. Substitute the owner's Auth UUID in [the empty seed](supabase/seed.sql) before executing it. Put that same UUID in OWNER_ID. Supply SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY on the server. The service role reads the snapshot for server rendering. Owner saves use the signed-in user's access token and Postgres row policies. See [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) and [verified user lookup](https://supabase.com/docs/reference/javascript/auth-getuser).
 3. Create a private Cloudflare R2 bucket with public access off. Use bucket-scoped credentials. Supply R2_ENDPOINT, R2_BUCKET, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY. The endpoint is the account S3 endpoint without the bucket name. See [R2 S3 compatibility](https://developers.cloudflare.com/r2/api/s3/api/).
 4. For recordings install FFmpeg with H.264 and AAC support on the Node host. Leave FFMPEG_PATH empty when ffmpeg is on PATH. Set a full executable path otherwise. Configure host upload and execution limits. Uploads are limited to 64 MB each. GPX text is limited to eight million characters and 100,000 points. Source still images are limited to 48 megapixels. Keep short clips small. The media route buffers a derivative per request, supports single byte ranges and checks public references before returning it. Use a separate transcoding worker and streaming object reads before scaling to longer films.
-5. Set WILD_NOMAD_URL for an optional general HTTPS app or store link. A verified trip HTTPS link on a ride takes priority and doubles as the browser fallback. NEXT_PUBLIC_SOCIAL_URL controls the Instagram footer link. BIKE_GLB_PATH points to a trusted site-hosted GLB. NEXT_PUBLIC_DEM optionally overrides the Terrarium tile template. Rebuild when changing public settings.
+5. Set WILD_NOMAD_URL for an optional general HTTPS app or store link. A verified trip HTTPS link on a ride takes priority and doubles as the browser fallback. The menu and footer share the four profiles in `components/SocialLinks.tsx`, sourced from [Wild Nomad Links](https://wildnomad.vercel.app/links). NEXT_PUBLIC_SOCIAL_URL optionally overrides the Instagram URL in both places. BIKE_GLB_PATH points to a trusted site-hosted GLB. NEXT_PUBLIC_DEM optionally overrides the Terrarium tile template. Rebuild when changing public settings.
 6. Run build and start, sign in at /admin over HTTPS and follow [the publishing guide](docs/publishing.md). Sessions expire after 55 minutes or earlier if the access token expires. Save often. Recheck a logged-out browser, an unrelated authenticated account, the media boundary, production origins and backups before opening the site.
 
 ## Structure
@@ -57,7 +79,7 @@ No hosting resources are provisioned. Use a Node server with private temporary s
 - `lib/data.ts` exposes a request-scoped published projection. Drafts and future private fields are removed server-side. Saving revalidates the root layout. Public views read the latest snapshot on each request. At much larger archive sizes split the snapshot into separate ride records and move raw coordinate arrays to their own indexed storage.
 - `lib/gpx.ts` imports only trk/trkseg/trkpt geometry and optional elevation. It rejects declarations, invalid coordinates and malformed XML. It trims by cumulative recorded distance and cuts around circular exclusion zones. Each retained span is independent. Raw originals stay private. Check every exported public line and every separately entered stop.
 - `lib/track.ts` measures segment edges by great-circle distance. No distance accrues between track segments. MapLibre renders public GeoJSON and real tiled elevation with hillshade. See [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) and [Mapzen source credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Terrain needs internet access. The local projected SVG keeps stops, replay and chapter links available without tiles or WebGL. Vector background contours are decorative.
-- GSAP ScrollTrigger uses native page scrolling. Reduced motion disables the cover and heading motion and makes chapter position changes immediate. There is no automatic audio. Maps release WebGL resources out of view. The garage loads React Three Fiber on demand only when a model path is supplied. See [asset setup](docs/assets.md).
+- GSAP ScrollTrigger uses native page scrolling. Reduced motion disables the cover and heading motion and makes chapter position changes immediate. There is no automatic audio. Maps release WebGL resources out of view. Garage loads React Three Fiber and the model when a visitor requests 3D.
 
 ## Statistics
 

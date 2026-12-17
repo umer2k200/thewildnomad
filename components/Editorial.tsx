@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { Photo } from './Photo'
-import { demo } from '@/lib/data'
-import { dated, dates, rideLink, type Story, type Ride } from '@/lib/model'
-export function Notice() {
-  return demo ? (
+import { readSite } from '@/lib/data'
+import { dated, dates, partyLabel, rideLink, type Story, type Ride } from '@/lib/model'
+import { rideDistance } from '@/lib/track'
+export async function Notice() {
+  const sample = (await readSite()).rides.some((r) => r.slug === 'northern-expedition')
+  return sample ? (
     <div className="notice">Demo journal · Illustrative media, dates, tracks and figures</div>
   ) : null
 }
@@ -43,7 +45,15 @@ export function Archive({ items }: { items: (Ride | Story)[] }) {
             <Photo item={item.cover} sizes="(max-width:800px) 100vw, 50vw" />
             <div>
               <p className="micro">
-                {(ride ? [item.region, dates(item)] : [item.category, dated(item.date)])
+                {(ride
+                  ? [
+                      item.origin ? 'From ' + item.origin : '',
+                      item.days ? item.days + (item.days === 1 ? ' day' : ' days') : '',
+                      rideDistance(item).label,
+                      partyLabel(item.party),
+                      dates(item),
+                    ]
+                  : [item.category, dated(item.date)])
                   .filter(Boolean)
                   .join(' · ')}
               </p>

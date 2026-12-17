@@ -3,6 +3,13 @@ const config: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   serverExternalPackages: ['sharp', '@aws-sdk/client-s3'],
+  async redirects() {
+    return [
+      { source: '/expeditions', destination: '/journey?view=rides', permanent: true },
+      { source: '/stats', destination: '/#log', permanent: false },
+      { source: '/bucket-list', destination: '/', permanent: false },
+    ]
+  },
   async headers() {
     return [
       {

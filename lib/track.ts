@@ -1,4 +1,11 @@
-import type { Ride, Point, Chapter } from './model'
+import { km, type Ride, type Point, type Chapter } from './model'
+
+export function rideDistance(ride: Ride) {
+  const recorded = distance(ride)
+  const metres = recorded ?? ride.roadMetres
+  const estimated = recorded == null && metres != null
+  return { metres, estimated, label: metres == null ? '' : km(metres) + (estimated ? ' est.' : '') }
+}
 export function metres(a: Point, b: Point) {
   const rad = Math.PI / 180
   const h =
@@ -68,6 +75,9 @@ export function frame({ parts, total }: Profile, distance: number) {
     }
   }
   return { lines, p: undefined, bearing: 0 }
+}
+export function drawn(r: Ride) {
+  return r.track?.segments.length ? r.track.segments : r.estimate?.segments || []
 }
 export function distance(r: Ride) {
   return (

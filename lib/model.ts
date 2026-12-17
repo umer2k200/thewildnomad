@@ -18,6 +18,12 @@ export const mediaSchema = z
     caption: text.optional(),
     focus: focus.optional(),
     mobile: focus.optional(),
+    vertical: focus.optional(),
+    hero: focus.optional(),
+    width: z.number().int().positive().optional(),
+    height: z.number().int().positive().optional(),
+    poster: z.string().regex(/^\/media\/[a-f0-9-]{36}\.webp$/).optional(),
+    tripFilm: z.boolean().optional(),
     kind: z.enum(['image', 'video', 'audio']),
     transcript: text.optional(),
   })
@@ -25,7 +31,7 @@ export const mediaSchema = z
     (m) => m.src.endsWith({ image: '.webp', video: '.mp4', audio: '.m4a' }[m.kind]),
     'Check media format',
   )
-const cover = mediaSchema.refine((m) => m.kind === 'image').optional()
+const cover = mediaSchema.refine((m) => m.kind === 'image' || m.kind === 'video').optional()
 const point = z.tuple([
   z.number().min(-180).max(180),
   z.number().min(-90).max(90),
@@ -63,13 +69,27 @@ export const rideSchema = z.object({
   end: date,
   verifiedMetres: amount,
   days: amount,
+  roadMetres: amount,
+  origin: text.optional(),
+  plain: z.boolean().optional(),
   track: trackSchema.optional(),
+  estimate: trackSchema.optional(),
+  routeNote: text.optional(),
+  month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+  dateLabel: text.optional(),
+  destination: text.optional(),
+  timelineSummary: text.optional(),
+  creditBike: z.boolean().optional(),
+  folderName: text.optional(),
+  related: z.array(id).optional(),
+  calls: z.array(placeSchema).optional(),
   chapters: z.array(chapterSchema),
   closing: text.optional(),
   expenses: z.array(z.object({ id, category: z.enum(categories), mine: amount, group: amount })),
   litres: amount,
   camping: amount,
   companions: z.array(text).optional(),
+  party: text.optional(),
   tripUrl: url.optional(),
 })
 export const storySchema = z.object({
@@ -156,7 +176,11 @@ export function publicSite(s: Site): Site {
   const visible = (id?: string) => rides.some((r) => r.id === id)
   return {
     bikes: s.bikes,
-    rides,
+    rides: rides.map((ride) => {
+      const published = { ...ride }
+      delete published.folderName
+      return published
+    }),
     stories: s.stories
       .filter((r) => r.published)
       .map((r) => (visible(r.rideId) ? r : { ...r, rideId: undefined, chapterId: undefined })),
@@ -178,11 +202,19 @@ export function publicSite(s: Site): Site {
       })),
   }
 }
-export const year = (r: Ride) => r.start?.slice(0, 4) || 'Undated'
+export const year = (r: Ride) => r.start?.slice(0, 4) || r.month?.slice(0, 4) || 'Undated'
 export const unique = (v: string[]) => Array.from(new Set(v.filter(Boolean)))
 export const fmt = (n: number) =>
   new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(n)
 export const km = (n: number) => fmt(n / 1000) + ' km'
+export const feet = (metres: number) => fmt(Math.round(metres * 3.280839895)) + ' ft'
+export const tripMetres = (r: Ride) => r.verifiedMetres ?? r.roadMetres
+export function partyLabel(party?: string) {
+  if (!party || party === 'solo') return party ? 'Solo' : ''
+  if (party === '20+') return '20+ people'
+  const n = Number(party)
+  return Number.isFinite(n) ? n + (n === 1 ? ' person' : ' people') : party
+}
 export function dated(d?: string) {
   return d
     ? new Date(d + 'T12:00:00+05:00').toLocaleDateString('en-GB', {
@@ -193,8 +225,10 @@ export function dated(d?: string) {
       })
     : ''
 }
-export const dates = (r: Ride) =>
-  [dated(r.start), r.end !== r.start ? dated(r.end) : ''].filter(Boolean).join(' – ')
+export const dates = (r: Ride) => {
+  const span = [dated(r.start), r.end && r.end !== r.start ? dated(r.end) : ''].filter(Boolean).join(' – ')
+  return span || r.dateLabel || ''
+}
 export const rideLink = (r: Ride, c?: Chapter) => '/expeditions/' + r.slug + (c ? '#' + c.slug : '')
 export const mapLink = (r: Ride, c?: Chapter) =>
   '/map?ride=' + r.slug + (c ? '&stop=' + c.slug : '')

@@ -18,7 +18,7 @@ export function GET() {
         In search of roads worth remembering.
       </div>
       <div style={{ fontSize: 30, marginTop: 50 }}>
-        Motorcycle journeys through Pakistan · Muhammad Umer Zeeshan
+        Motorcycle journeys through Pakistan · Umer Zeeshan
       </div>
     </div>,
     { width: 1200, height: 630 },
