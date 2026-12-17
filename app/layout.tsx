@@ -7,7 +7,7 @@ import './reader.css'
 import './article.css'
 import './features.css'
 import Nav, { Brand } from '@/components/Nav'
-import SocialLinks from '@/components/SocialLinks'
+import SocialLinks, { ContactLink } from '@/components/SocialLinks'
 import { demo, readSite } from '@/lib/data'
 import { hasStories } from '@/lib/films'
 import Link from 'next/link'
@@ -38,6 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <br />
               Motorcycle traveller · Pakistan
             </p>
+            <ContactLink />
             {demo && site.rides.some((r) => r.slug === 'northern-expedition') && (
               <small>
                 Local demo · Illustrative images, routes, dates and figures.{' '}

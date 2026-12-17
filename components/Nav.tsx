@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, X } from 'lucide-react'
-import SocialLinks from './SocialLinks'
+import SocialLinks, { ContactLink } from './SocialLinks'
 
 export const pages = [
   ['My Journey', '/journey'],
@@ -86,6 +86,7 @@ export default function Nav({ stories }: { stories: boolean }) {
             Return to cover
           </Link>
           <SocialLinks />
+          <ContactLink />
         </div>
       </dialog>
     </header>

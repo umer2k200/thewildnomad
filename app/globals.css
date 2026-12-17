@@ -262,6 +262,17 @@ body:has(dialog[open]) {
 .menu nav svg {
   color: var(--rust);
 }
+@media (max-height: 660px) {
+  .menu > div {
+    padding-block: 14px;
+  }
+  .menu nav {
+    margin-block: 2.5dvh;
+  }
+  .menu .textlink {
+    margin-bottom: 16px;
+  }
+}
 .btn,
 .textlink,
 .round,
@@ -605,7 +616,8 @@ footer nav a {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: clamp(18px, 2vw, 38px);
 }
-.socialLinks a {
+.socialLinks a,
+.contactLink {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -613,11 +625,19 @@ footer nav a {
   font-size: 14px;
   font-weight: 500;
 }
+.contactLink {
+  align-self: flex-start;
+  overflow-wrap: anywhere;
+}
+.contactLink svg {
+  color: var(--hot);
+}
 .socialLinks svg {
   width: 19px;
   height: 19px;
 }
-.socialLinks a:is(:hover, :focus-visible) {
+.socialLinks a:is(:hover, :focus-visible),
+.contactLink:is(:hover, :focus-visible) {
   color: var(--hot);
 }
 @media (min-width: 1120px) {

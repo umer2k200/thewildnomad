@@ -1,4 +1,16 @@
-import { Compass, Facebook, Instagram, Youtube } from 'lucide-react'
+import { Compass, Facebook, Instagram, Mail, Youtube } from 'lucide-react'
+
+const email = 'wildnomadpk@gmail.com'
+
+export function ContactLink() {
+  return (
+    <a className="contactLink" href={`mailto:${email}`}>
+      <Mail size={18} aria-hidden="true" />
+      <span className="sr-only">Email </span>
+      {email}
+    </a>
+  )
+}
 
 function TikTok() {
   return (
