@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { Media } from './model'
-export const origin = process.env.SITE_URL || 'http://localhost:3000'
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
+export const origin = process.env.SITE_URL || (host ? 'https://' + host : 'http://localhost:3000')
 export const description =
   'A motorcycle journal by Umer Zeeshan. Ride through Pakistan with photographs, field notes and interactive routes.'
 export function meta(path: string, title: string, body?: string, cover?: Media): Metadata {

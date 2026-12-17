@@ -5,6 +5,8 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 .local/
+.vercel/
+published/*.tmp
 test-results/
 playwright-report/
 *.log

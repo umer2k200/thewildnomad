@@ -2,10 +2,18 @@ import { readFile, writeFile, mkdir, rename, open, unlink } from 'node:fs/promis
 import { createClient } from '@supabase/supabase-js'
 import { empty, siteSchema, type Site } from './model'
 import { demoSite } from './demo'
+import { publishedMode } from './publication'
 
 export const demo =
   process.env.NOMAD_MODE === 'demo' ||
   (!process.env.NOMAD_MODE && process.env.NODE_ENV === 'development')
+export const published = publishedMode(
+  process.env.NOMAD_MODE,
+  process.env.NODE_ENV,
+  process.env.SUPABASE_URL,
+)
+export const ownerLogin =
+  !published && !demo && !!process.env.OWNER_ID && !!process.env.SUPABASE_URL
 export type Snapshot = { revision: number; content: Site }
 export function db(token?: string, privileged = false) {
   const key = privileged ? process.env.SUPABASE_SERVICE_ROLE_KEY : process.env.SUPABASE_ANON_KEY

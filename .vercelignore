@@ -1,0 +1,9 @@
+.local/
+.env*
+.next/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+published/*.tmp

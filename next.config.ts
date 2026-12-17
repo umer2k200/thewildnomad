@@ -20,6 +20,7 @@ const config: NextConfig = {
         ],
       },
       { source: '/demo/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      { source: '/journal-media/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       {
         source: '/:path*',
         headers: [

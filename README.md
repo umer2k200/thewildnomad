@@ -30,7 +30,7 @@ npm.cmd run build
 
 With a fresh demo server at port 3210 and Google Chrome installed, run `npm.cmd run test:browser`. Set BROWSER_CHANNEL to msedge to use Edge. The browser suite writes synthetic files, creates a temporary test ride and leaves it unpublished. Use a clean demo. It checks responsive layouts and writes images in docs/screenshots. The suite expects the original fixture set. Set BASE_URL to change the test origin. Do not run browser tests against live services.
 
-The production build defaults to an empty journal when unconfigured. To inspect the optimized demo locally after building, use a separate PowerShell window.
+Production with no NOMAD_MODE or SUPABASE_URL uses the read-only release from Git. To inspect it, run `npm.cmd run start -- --hostname 127.0.0.1 --port 3220` after building. To inspect the optimized local demo instead, use a separate PowerShell window.
 
 ```powershell
 $env:NOMAD_MODE='demo'
@@ -61,7 +61,15 @@ The media importer reads the innermost place folder under `.local/inbox/trips/<t
 
 To reconcile an earlier import with the nested Hunza and Skardu place folders, run `npx tsx scripts/organize-hunza.ts`. It checks the matches and generates preview files with FFmpeg. Add `--apply` to back up and update the local journal. This helper expects existing derivatives in `.local/derived` and leaves the originals alone. The current journal is already organized.
 
-## Live configuration
+## Vercel and the public journal
+
+The Git deployment uses `published/journal.json` and the copies in `public/journal-media/`. Leave NOMAD_MODE and SUPABASE_URL unset for this deployment. Vercel supplies the production hostname for shared links. Set SITE_URL to `https://thewildnomad.vercel.app` in Production once you want indexing enabled. The read-only release has no editor login.
+
+After saving local edits, follow [the release steps](docs/publishing.md#update-the-vercel-release). An ordinary build checks the committed release and does not import any local changes. Never upload the project’s private `.local` directory.
+
+## Live configuration for editing through Supabase and R2
+
+A configured database is authoritative, even if empty. Migrate the content before switching. Any copies in `public/journal-media/` remain publicly accessible by URL while present in a deployment. To retire that release, replace the manifest with an empty site using the same schema and remove the matching static files in the same commit. Git history and previous deployments may retain copies.
 
 No hosting resources are provisioned. Use a Node server with private temporary storage. Copy .env.example to .env.local and use a separate database and bucket for each environment.
 

@@ -1,7 +1,7 @@
 import { cookies, headers } from 'next/headers'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { randomBytes } from 'node:crypto'
-import { demo, db } from './store'
+import { demo, db, ownerLogin } from './store'
 import { allowedOwner, canPreview, validOrigin } from './auth-policy'
 export const key = 'nomad-owner'
 export const config = {
@@ -29,7 +29,7 @@ export async function owner(req?: Request) {
   const token = (await cookies()).get(key)?.value
   if (!token) return
   if (demo) return (await previewAllowed()) && token === (await localToken()) ? token : undefined
-  if (!process.env.OWNER_ID) return
+  if (!ownerLogin) return
   const { data, error } = await db().auth.getUser(token)
   if (!error && allowedOwner(data.user?.id, process.env.OWNER_ID)) return token
 }

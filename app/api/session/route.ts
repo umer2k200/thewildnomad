@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers'
-import { db, demo } from '@/lib/store'
+import { db, demo, ownerLogin } from '@/lib/store'
 import { config, denied, key, localToken, previewAllowed } from '@/lib/session'
 import { allowedOwner, validOrigin } from '@/lib/auth-policy'
 export async function POST(req: Request) {
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   }
   if (await previewAllowed()) jar.set(key, await localToken(), config)
   else {
-    if (demo || !process.env.OWNER_ID) return denied()
+    if (!ownerLogin) return denied()
     const { data, error } = await db().auth.signInWithPassword({
       email: String(form.get('email')),
       password: String(form.get('password')),

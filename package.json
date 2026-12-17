@@ -7,7 +7,9 @@
   },
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
-    "build": "next build --webpack",
+    "build": "npm run journal:check && next build --webpack",
+    "journal:export": "tsx scripts/export-journal.ts --export",
+    "journal:check": "tsx scripts/export-journal.ts",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
